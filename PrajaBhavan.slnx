@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PrajaBhavan.Api.Tests/PrajaBhavan.Api.Tests.csproj" />
+  <Project Path="PrajaBhavan.Api/PrajaBhavan.Api.csproj" />
+</Solution>

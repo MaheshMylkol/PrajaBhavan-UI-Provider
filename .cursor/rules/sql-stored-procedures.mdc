@@ -1,0 +1,17 @@
+---
+description: SQL Server data access must use stored procedures in Praja Bhavan API
+globs: PrajaBhavan.Api/**/*.cs
+alwaysApply: false
+---
+
+# SQL Server: stored procedures only
+
+In **PrajaBhavan-UI-Provider** (`PrajaBhavan.Api`):
+
+- Do **not** put ad hoc SQL (`SELECT`/`INSERT`/`UPDATE`/`DELETE`) in C# repositories or services.
+- Add or change logic in **`Database/Migrations/*.sql`** as `CREATE OR ALTER PROCEDURE dbo.usp_*`.
+- Call procedures via `SqlProcedure.Create("dbo.usp_...", connection)` from `PrajaBhavan.Api.Database`.
+- Name procedures consistently: `usp_<Area>_<Action>` (e.g. `usp_HallBookings_GetSessionSlotsForDate`).
+- Register new scripts in `README.md` migration order.
+
+This rule applies to Praja Bhavan only—not Podupu Sangam.
