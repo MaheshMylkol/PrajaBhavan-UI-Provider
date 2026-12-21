@@ -29,6 +29,7 @@ public sealed record CreateBookingRecord(
     bool IsMemberBooking,
     string? GuestName,
     string? GuestMobile,
+    string? GuestAddress,
     int? PodupuMemberId,
     int? AccountNumber,
     string? MemberName,
@@ -147,6 +148,7 @@ public sealed class HallRepository : IHallRepository
         command.Parameters.AddWithValue("@IsMemberBooking", record.IsMemberBooking);
         command.Parameters.AddWithValue("@GuestName", (object?)record.GuestName ?? DBNull.Value);
         command.Parameters.AddWithValue("@GuestMobile", (object?)record.GuestMobile ?? DBNull.Value);
+        command.Parameters.AddWithValue("@GuestAddress", (object?)record.GuestAddress ?? DBNull.Value);
         command.Parameters.AddWithValue("@PodupuMemberId", (object?)record.PodupuMemberId ?? DBNull.Value);
         command.Parameters.AddWithValue("@AccountNumber", (object?)record.AccountNumber ?? DBNull.Value);
         command.Parameters.AddWithValue("@MemberName", (object?)record.MemberName ?? DBNull.Value);
@@ -180,6 +182,7 @@ public sealed class HallRepository : IHallRepository
         command.Parameters.AddWithValue("@IsMemberBooking", record.IsMemberBooking);
         command.Parameters.AddWithValue("@GuestName", (object?)record.GuestName ?? DBNull.Value);
         command.Parameters.AddWithValue("@GuestMobile", (object?)record.GuestMobile ?? DBNull.Value);
+        command.Parameters.AddWithValue("@GuestAddress", (object?)record.GuestAddress ?? DBNull.Value);
         command.Parameters.AddWithValue("@PodupuMemberId", (object?)record.PodupuMemberId ?? DBNull.Value);
         command.Parameters.AddWithValue("@AccountNumber", (object?)record.AccountNumber ?? DBNull.Value);
         command.Parameters.AddWithValue("@MemberName", (object?)record.MemberName ?? DBNull.Value);
@@ -219,16 +222,17 @@ public sealed class HallRepository : IHallRepository
             IsMemberBooking = reader.GetBoolean(8),
             GuestName = reader.IsDBNull(9) ? null : reader.GetString(9),
             GuestMobile = reader.IsDBNull(10) ? null : reader.GetString(10),
-            PodupuMemberId = reader.IsDBNull(11) ? null : reader.GetInt32(11),
-            AccountNumber = reader.IsDBNull(12) ? null : reader.GetInt32(12),
-            MemberName = reader.IsDBNull(13) ? null : reader.GetString(13),
-            MembershipTypeAtBooking = reader.IsDBNull(14) ? null : reader.GetString(14),
-            ConcessionApplied = reader.GetBoolean(15),
-            ConcessionReasonCode = reader.IsDBNull(16) ? null : reader.GetString(16),
-            StandardAmount = reader.GetDecimal(17),
-            ChargedAmount = reader.GetDecimal(18),
-            PricingDate = DateOnly.FromDateTime(reader.GetDateTime(19)),
-            EventCategory = reader.GetString(20),
-            CreatedUtc = reader.GetDateTime(21),
+            GuestAddress = reader.IsDBNull(11) ? null : reader.GetString(11),
+            PodupuMemberId = reader.IsDBNull(12) ? null : reader.GetInt32(12),
+            AccountNumber = reader.IsDBNull(13) ? null : reader.GetInt32(13),
+            MemberName = reader.IsDBNull(14) ? null : reader.GetString(14),
+            MembershipTypeAtBooking = reader.IsDBNull(15) ? null : reader.GetString(15),
+            ConcessionApplied = reader.GetBoolean(16),
+            ConcessionReasonCode = reader.IsDBNull(17) ? null : reader.GetString(17),
+            StandardAmount = reader.GetDecimal(18),
+            ChargedAmount = reader.GetDecimal(19),
+            PricingDate = DateOnly.FromDateTime(reader.GetDateTime(20)),
+            EventCategory = reader.GetString(21),
+            CreatedUtc = reader.GetDateTime(22),
         };
 }

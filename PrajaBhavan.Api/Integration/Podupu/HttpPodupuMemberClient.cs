@@ -21,10 +21,7 @@ public sealed class HttpPodupuMemberClient : IPodupuMemberClient
         _httpClient = httpClient;
         _options = options.Value;
     }
-
-    public async Task<IReadOnlyList<PodupuMemberSearchItem>> SearchMembersAsync(
-        string query,
-        CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<PodupuMemberSearchItem>> SearchMembersAsync(string query, CancellationToken cancellationToken = default)
     {
         var q = Uri.EscapeDataString(query.Trim());
         using var request = CreateRequest(HttpMethod.Get, $"/api/integration/members/search?q={q}");
@@ -34,10 +31,7 @@ public sealed class HttpPodupuMemberClient : IPodupuMemberClient
         var items = await JsonSerializer.DeserializeAsync<List<PodupuMemberSearchItem>>(stream, JsonOptions, cancellationToken);
         return items ?? [];
     }
-
-    public async Task<PodupuMemberSnapshot?> GetMemberAsync(
-        int memberId,
-        CancellationToken cancellationToken = default)
+    public async Task<PodupuMemberSnapshot?> GetMemberAsync(int memberId, CancellationToken cancellationToken = default)
     {
         using var request = CreateRequest(HttpMethod.Get, $"/api/integration/members/{memberId}");
         using var response = await _httpClient.SendAsync(request, cancellationToken);

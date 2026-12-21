@@ -93,6 +93,7 @@ public sealed class HallBookingService : IHallBookingService
                 request.IsMemberBooking,
                 request.IsMemberBooking ? null : request.GuestName?.Trim(),
                 request.IsMemberBooking ? null : request.GuestMobile?.Trim(),
+                request.IsMemberBooking ? null : request.GuestAddress?.Trim(),
                 member?.MemberId,
                 member?.AccountNumber,
                 member?.FullName,
@@ -132,6 +133,7 @@ public sealed class HallBookingService : IHallBookingService
                 PodupuMemberId = request.PodupuMemberId,
                 GuestName = request.GuestName,
                 GuestMobile = request.GuestMobile,
+                GuestAddress = request.GuestAddress,
             });
 
         var pricing = await BuildPricingAsync(
@@ -173,6 +175,7 @@ public sealed class HallBookingService : IHallBookingService
                 request.IsMemberBooking,
                 request.IsMemberBooking ? null : request.GuestName?.Trim(),
                 request.IsMemberBooking ? null : request.GuestMobile?.Trim(),
+                request.IsMemberBooking ? null : request.GuestAddress?.Trim(),
                 member?.MemberId,
                 member?.AccountNumber,
                 member?.FullName,
@@ -325,6 +328,11 @@ public sealed class HallBookingService : IHallBookingService
             if (string.IsNullOrWhiteSpace(request.GuestMobile))
             {
                 throw new InvalidOperationException("Guest mobile is required for non-member bookings.");
+            }
+
+            if (string.IsNullOrWhiteSpace(request.GuestAddress))
+            {
+                throw new InvalidOperationException("Guest address is required for non-member bookings.");
             }
 
             return;

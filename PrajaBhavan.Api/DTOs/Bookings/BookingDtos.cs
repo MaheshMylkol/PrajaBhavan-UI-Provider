@@ -13,6 +13,7 @@ public sealed class HallBookingDto
     public bool IsMemberBooking { get; init; }
     public string? GuestName { get; init; }
     public string? GuestMobile { get; init; }
+    public string? GuestAddress { get; init; }
     public int? PodupuMemberId { get; init; }
     public int? AccountNumber { get; init; }
     public string? MemberName { get; init; }
@@ -37,6 +38,7 @@ public sealed class CreateHallBookingRequest
     public int? PodupuMemberId { get; init; }
     public string? GuestName { get; init; }
     public string? GuestMobile { get; init; }
+    public string? GuestAddress { get; init; }
 }
 
 public sealed class UpdateHallBookingRequest
@@ -49,6 +51,7 @@ public sealed class UpdateHallBookingRequest
     public int? PodupuMemberId { get; init; }
     public string? GuestName { get; init; }
     public string? GuestMobile { get; init; }
+    public string? GuestAddress { get; init; }
 }
 
 public sealed class BookingPricingPreviewRequest

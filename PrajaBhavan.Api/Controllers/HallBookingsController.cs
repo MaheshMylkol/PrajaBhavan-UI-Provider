@@ -11,10 +11,16 @@ public sealed class HallBookingsController : ControllerBase
 {
     private readonly IHallRepository _hallRepository;
     private readonly IHallBookingService _hallBookingService;
-    public HallBookingsController(IHallRepository hallRepository, IHallBookingService hallBookingService)
+    private readonly IHallBookingDocumentService _documentService;
+
+    public HallBookingsController(
+        IHallRepository hallRepository,
+        IHallBookingService hallBookingService,
+        IHallBookingDocumentService documentService)
     {
         _hallRepository = hallRepository;
         _hallBookingService = hallBookingService;
+        _documentService = documentService;
     }
 
     [HttpGet]
@@ -100,6 +106,69 @@ public sealed class HallBookingsController : ControllerBase
         catch (InvalidOperationException ex)
         {
             return BadRequest(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{id:int}/documents")]
+    public async Task<IActionResult> GetDocuments(int id, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return Ok(await _documentService.GetDocumentsAsync(id, cancellationToken));
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpPost("{id:int}/documents")]
+    [RequestSizeLimit(5 * 1024 * 1024)]
+    public async Task<IActionResult> UploadDocument(
+        int id,
+        [FromForm] string documentType,
+        IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var document = await _documentService.UploadAsync(id, documentType, file, cancellationToken);
+            return Ok(document);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+    }
+
+    [HttpGet("{id:int}/documents/{documentId:int}")]
+    public async Task<IActionResult> DownloadDocument(
+        int id,
+        int documentId,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var (physicalPath, contentType, _) =
+                await _documentService.GetFileAsync(id, documentId, cancellationToken);
+
+            return PhysicalFile(physicalPath, contentType);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (FileNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
         }
     }
 }

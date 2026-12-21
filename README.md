@@ -24,6 +24,14 @@ ASP.NET Core Web API for function hall bookings (Phase 1).
    - `PrajaBhavan.Api/Database/Migrations/010_DropHallRatePlans.sql` (existing databases only)
    - `PrajaBhavan.Api/Database/Migrations/011_HallBookingEventCategory.sql`
    - `PrajaBhavan.Api/Database/Migrations/012_HallBookings_UpdateDelete.sql`
+   - `PrajaBhavan.Api/Database/Migrations/013_HallBookingDocuments.sql`
+   - `PrajaBhavan.Api/Database/Migrations/014_HallBookingGuestAddress.sql`
+   - `PrajaBhavan.Api/Database/Migrations/015_Shutters.sql`
+   - `PrajaBhavan.Api/Database/Migrations/016_ShutterTenanciesAndBilling.sql`
+   - `PrajaBhavan.Api/Database/Migrations/017_Accounting.sql` (no `Users`/`Roles` — Praja Bhavan only)
+   - If an older `017` failed on `dbo.Users` / `Permissions`, run `017_RepairFailedInstall.sql`, then run `017` again from the updated file.
+   - To close gaps in `ChartOfAccountId` / `LedgerAccountId` after deletes (back up DB first): `018_Accounting_ResequenceChartAndLedgerIds.sql`
+   - If `016` failed partway (invalid `Name` column / `ShutterId` drop blocked), run `016_RepairPartialRun.sql`, then run `016` again.
 
 ## Run API
 
